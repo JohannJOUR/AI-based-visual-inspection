@@ -1,0 +1,24 @@
+services:
+    web:
+        build: .
+        ports:
+            - "8501:8501"
+        volumes:
+            - ./app:/app
+        env_file:
+            - .env
+        depends_on:
+            - visual_qualily_db
+
+    visual_qualily_db:
+        image: postgres:16-alpine
+        env_file:
+        - .env
+        volumes:
+        - postgres_data:/var/lib/postgresql/data
+        ports:
+        - "5432:5432"
+volumes:
+    postgres_data:
+
+ 
