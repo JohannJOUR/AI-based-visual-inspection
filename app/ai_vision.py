@@ -10,7 +10,7 @@ from ultralytics import YOLO, models, settings
 base_dir = Path(__file__).resolve().parent.parent
 model_path = base_dir/"models"/"best_quality_model.pt"
 
-def load_my_model(model_path: Union[str, Path] = model_path) -> YOLO:
+def load_ai_vision_model(model_path: Union[str, Path] = model_path) -> YOLO:
     """Charge mon modèle YOLO pré-entrainé en mémoire. Il sera appelé
     une seule fois au démarrage grâce au cache de mon Streamlit."""
     path = Path(model_path)
