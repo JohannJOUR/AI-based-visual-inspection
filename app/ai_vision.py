@@ -22,7 +22,7 @@ def analyze_img(
     model: YOLO,
     image: Union[Image.Image, np.ndarray, str],
     conf_min: float = 0.35,
-    conf_auto: float = 0.70,
+    conf_auto: float = 0.60,
 ) -> Dict[str, Any]:
   """Analyse une image avec mon modèle YOLO et retourne un dictionnaire complet."""
 
