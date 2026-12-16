@@ -2,6 +2,7 @@ streamlit==1.39.0
 sqlalchemy==2.1.9
 psycopg2-binary==2.9.12
 python-dotenv
+pytest==9.2.0
 ultralytics==8.4.70
 opencv-python-headless==4.10.0.84
 torch>=2.4.1

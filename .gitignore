@@ -1,0 +1,11 @@
+app/
+models/
+tests/
+Dockerfile
+docker-compose.local.yml
+MyData/
+runs/
+.env
+.pytest_cache/
+__pycache__/
+commandeLancementEntrainement.txt
