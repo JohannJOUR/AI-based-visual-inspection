@@ -59,9 +59,10 @@
 <p>On peut observé que le modèle bien qu'il présente de bonnes performances globales présente quelques faiblesses sur deux classes. (Charger, USB)</p>
 
 <h3>Courbes d'apprentissage et Matrice de confusion</h3>
-
-<img> src = "results.png" width = "30"%</img>
-<img> src = "confusion_matrix_normalized.png" width = "30"%</img>
+<p align= "center">
+<img src = "Docs/results.png" width = "80%">
+<img src = "Docs/confusion_matrix_normalized.png" width = "80%">
+</p>
 
 <h3>Les pistes d'améliorations pour le modèle</h3>
 <ul>
@@ -77,22 +78,36 @@
     <li><strong>Base de données :</strong> PostgreSQL, Psycopg2</li>
     <li><strong>Conteneurisation & Tests :</strong> Docker, Docker Compose, Pytest</li>
 </ul>
+<br>
 
-VisualQualityControlIA/
-├── app/
-│   ├── ai_vision.py       # Chargement du modèle YOLO11s et logique de décision métier
-│   ├── database.py        # Connexion PostgreSQL et gestion des enregistrements
-│   └── main.py            # Interface opérateur Streamlit et dashboard statistique
-├── models/
-│   └── best_quality_model.pt  # Poids entraînés du modèle YOLOv11s
-├── tests/
-│   └── test_unitaire.py   # Tests unitaires automatisés (Pytest)
-├── Docs/                  # Rapports de métriques et graphiques d'entraînement
-├── Dockerfile             # Image applicative Python / Streamlit / YOLO
-├── docker-compose.yml     # Orchestration des conteneurs Web et PostgreSQL
-└── requirements.txt       # Dépendances Python
+<ul>
+    <li><strong>VisualQualityControlIA/</strong>
+        <ul>
+            <li><strong>app/</strong>
+                <ul>
+                    <li>ai_vision.py : <i>Chargement du modèle YOLO11s et logique de décision métier</i></li>
+                    <li>database.py : <i>Connexion PostgreSQL et gestion des enregistrements</i></li>
+                    <li>main.py : <i>Interface opérateur Streamlit et dashboard statistique</i></li>
+                </ul>
+            </li>
+            <li><strong>models/</strong>
+                <ul>
+                    <li>best_quality_model.pt : <i>Poids entraînés du modèle YOLOv11s</i></li>
+                </ul>
+            </li>
+            <li><strong>tests/</strong>
+                <ul>
+                    <li>test_unitaire.py : <i>Tests unitaires automatisés (Pytest)</i></li>
+                </ul>
+            </li>
+            <li><strong>Docs/</strong> : <i>Rapports de métriques et graphiques d'entraînement</i></li>
+            <li>Dockerfile : <i>Image applicative Python / Streamlit / YOLO</i></li>
+            <li>docker-compose.yml : <i>Orchestration des conteneurs Web et PostgreSQL</i></li>
+            <li>requirements.txt : <i>Dépendances Python</i></li>
+        </ul>
+    </li>
+</ul>
 
----
 
 <h2>Installation et Lancement rapide du projet</h2>
 <h3>1. Prérequis</h3>
@@ -100,24 +115,29 @@ VisualQualityControlIA/
 
 <h3>2. Configuration de l'environnement projet</h3>
 Créez un fichier `.env` à la racine du projet avec vos identifiants PostgreSQL :
-```env
-POSTGRES_USER=admin
-POSTGRES_PASSWORD=votre_mot_de_passe
-POSTGRES_DB=quality_control_db
-```
+<pre><code>
+<b>POSTGRES_USER=admin</b>
+<b>POSTGRES_PASSWORD=votre_mot_de_passe</b>
+<b>POSTGRES_DB=quality_control_db</b>
+</code></pre>
 
 <h3>3. Démarrage de l'application</h3>
 <p>Lancez la construction et le démarrage des services en arrière-plan :</p>
-```bash
-docker compose up -d --build
-```
-<p>Ouvrez ensuite votre navigateur à l'adresse : **`http://localhost:8501`**</p>
+<b>bash
+<pre><code>docker compose up -d --build</code></pre></b>
+<p>Ouvrez ensuite votre navigateur à l'adresse : <b>`http://localhost:8501`</b></p>
 
----
 
 <h2>Tests automatisés</h2>
 
 <p>Pour valider la logique métier du moteur de détection sans dépendance matérielle :</p>
-```bash
-python -m pytest tests/test_unitaire.py -v
-```
+<pre><code><b>python -m pytest tests/test_unitaire.py -v</b></code></pre>
+<img src = "Docs/TestUnitaire_VisualQualityControlAI.png" width = "80%">
+
+<h2>Présentation visuel de l'application</h2>
+<p align= "center">
+ <img src = "Docs/Cap1.png" alt = "Visuel de l'interface de l'application" width ="60%"/>
+  <img src = "Docs/Cap2.png" alt = "Visuel de l'interface de l'application" width ="80%"/>
+    <img src = "Docs/Cap3.png" alt = "Visuel de l'interface de l'application" width ="90%"/>
+</p>
+
